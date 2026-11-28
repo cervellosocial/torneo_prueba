@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#132940">
+    <title>Final Point | Calendario y torneos</title>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/finalpoint-theme.css?v=2026-27">
+    <style>
+        body {
+            margin: 0;
+            background: #f5f3ec !important;
+            color: #132940;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        #final-point-experiment {
+            min-height: 100vh;
+            background: #f5f3ec !important;
+            color: #132940;
+        }
+
+        #final-point-experiment .home-ticker {
+            position: relative;
+            z-index: 1001;
+            width: 100%;
+            overflow: hidden;
+            border: 0;
+            background: #07182a;
+        }
+
+        #final-point-experiment .home-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: home-ticker-left 32s linear infinite;
+        }
+
+        #final-point-experiment .home-ticker-group {
+            display: flex;
+            min-height: 38px;
+            flex: 0 0 auto;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        #final-point-experiment .home-ticker-group a {
+            color: #c3ccd5;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.17em;
+            text-decoration: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        #final-point-experiment .home-ticker-group a:hover,
+        #final-point-experiment .home-ticker-group a.is-highlight {
+            color: #c9f73a;
+        }
+
+        #final-point-experiment .home-ticker-group > span {
+            width: 7px;
+            height: 7px;
+            flex: 0 0 7px;
+            margin: 0 clamp(20px, 3vw, 40px);
+            border-radius: 50%;
+            background: #c9f73a;
+            font-size: 0;
+        }
+
+        #final-point-experiment .home-ticker:hover .home-ticker-track,
+        #final-point-experiment .home-ticker:focus-within .home-ticker-track {
+            animation-play-state: paused;
+        }
+
+        #final-point-experiment .main-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px clamp(18px, 4vw, 60px);
+            border-bottom: 1px solid rgba(19, 41, 64, 0.08);
+            background: #fff !important;
+            box-shadow: 0 4px 16px rgba(19, 41, 64, 0.06);
+            backdrop-filter: blur(12px);
+        }
+
+        #final-point-experiment .navbar-container {
+            display: grid;
+            width: min(1680px, 100%);
+            max-width: none;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: clamp(16px, 3vw, 48px);
+            margin: 0 auto;
+        }
+
+        #final-point-experiment .brand {
+            display: inline-flex;
+            align-items: center;
+            color: #07182a;
+            font-size: clamp(1.25rem, 2vw, 1.8rem);
+            font-weight: 900;
+            letter-spacing: -0.06em;
+            text-decoration: none;
+        }
+
+        #final-point-experiment .brand::before {
+            display: none;
+        }
+
+        #final-point-experiment .brand span {
+            color: #8eaa00;
+        }
+
+        #final-point-experiment .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(12px, 2.8vw, 48px);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #final-point-experiment .nav-link {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            padding: 4px 0;
+            color: #3c4b5b;
+            font-size: clamp(0.9rem, 1.4vw, 1.35rem);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        #final-point-experiment .nav-link:hover {
+            color: #789100;
+        }
+
+        #final-point-experiment .nav-link[aria-current="page"] {
+            background: transparent !important;
+            color: #3c4b5b !important;
+        }
+
+        #final-point-experiment .nav-cta {
+            display: inline-flex;
+            min-height: 54px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px;
+            border: 2px solid #b2df23;
+            border-radius: 999px;
+            background: #c9f73a;
+            color: #07182a;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        #final-point-experiment .nav-cta:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.96);
+        }
+
+        #final-point-experiment .hero-banner {
+            box-sizing: border-box !important;
+            display: flex;
+            width: 100% !important;
+            height: clamp(340px, 35vw, 470px) !important;
+            min-height: 320px !important;
+            align-items: center;
+            justify-content: center;
+            margin: 0 !important;
+            padding: 36px 20px 70px !important;
+            overflow: hidden;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: #132940 !important;
+            box-shadow: none !important;
+            color: #fff;
+            isolation: isolate;
+        }
+
+        #final-point-experiment .hero-banner::before {
+            display: none;
+        }
+
+        #final-point-experiment .hero-banner img {
+            position: relative;
+            z-index: 1;
+            width: auto;
+            max-width: min(380px, 78vw) !important;
+            max-height: clamp(180px, 17vw, 250px) !important;
+            height: auto;
+            border-radius: 0 !important;
+            object-fit: contain;
+        }
+
+        #final-point-experiment .cards-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            width: min(1640px, calc(100% - 64px));
+            max-width: none;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(18px, 2.8vw, 48px);
+            margin: -88px auto 0;
+            padding: 0;
+        }
+
+        #final-point-experiment .card-link {
+            display: flex;
+            min-width: 0;
+            max-width: none;
+            text-decoration: none;
+        }
+
+        #final-point-experiment .card {
+            display: flex;
+            box-sizing: border-box;
+            min-height: 330px;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(24px, 3vw, 44px);
+            border: 1px solid rgba(19, 41, 64, 0.05);
+            border-radius: 26px;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(19, 41, 64, 0.09);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #final-point-experiment .card-link:hover .card {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(19, 41, 64, 0.15);
+        }
+
+        #final-point-experiment .card h3 {
+            margin: 0;
+            padding-bottom: 12px;
+            border-bottom: 4px solid #a4b300;
+            color: #132940;
+            font-size: clamp(1.25rem, 2vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        #final-point-experiment .card p {
+            margin: 26px 0;
+            color: #617184;
+            font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+            line-height: 1.7;
+        }
+
+        #final-point-experiment .ver-mas-btn {
+            display: inline-flex;
+            min-height: 54px;
+            align-items: center;
+            align-self: flex-start;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 24px;
+            border-radius: 8px;
+            background: #c9f73a;
+            color: #07182a;
+            font-size: 1rem;
+            font-weight: 800;
+            transition: filter 0.2s ease;
+        }
+
+        #final-point-experiment .card-link:hover .ver-mas-btn {
+            filter: brightness(0.95);
+        }
+
+        #final-point-experiment .home-shell {
+            width: min(1500px, calc(100% - 48px));
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        #final-point-experiment .home-main {
+            width: 100%;
+            margin: 0 auto 80px;
+        }
+
+        #final-point-experiment .home-section {
+            margin: 100px 0;
+            scroll-margin-top: 100px;
+        }
+
+        #final-point-experiment .home-section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 34px;
+        }
+
+        #final-point-experiment .section-kicker {
+            margin: 0 0 10px;
+            color: #8a8579;
+            font-size: 0.83rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+
+        #final-point-experiment .home-section-heading h2 {
+            margin: 0;
+            color: #07182a;
+            font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+            font-weight: 850;
+            letter-spacing: -0.055em;
+            line-height: 1.05;
+        }
+
+        #final-point-experiment .home-section-heading h2 em {
+            color: #789100;
+            font-family: "Instrument Serif", Georgia, serif;
+            font-weight: 400;
+        }
+
+        #final-point-experiment .calendar-note {
+            max-width: 320px;
+            margin: 0;
+            color: #617184;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        #final-point-experiment .calendar-events {
+            overflow: hidden;
+            border-top: 1px solid #e2ddd2;
+            border-bottom: 1px solid #e2ddd2;
+            background: #fff;
+        }
+
+        #final-point-experiment .calendar-event {
+            display: grid;
+            grid-template-columns: 110px minmax(0, 1fr) 150px;
+            align-items: center;
+            gap: 28px;
+            min-height: 142px;
+            padding: 22px 30px;
+            border-bottom: 1px solid #e2ddd2;
+        }
+
+        #final-point-experiment .calendar-event:last-child {
+            border-bottom: 0;
+        }
+
+        #final-point-experiment .calendar-event:nth-child(even) {
+            background: #fbfaf6;
+        }
+
+        #final-point-experiment .calendar-event-date {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid #e2ddd2;
+        }
+
+        #final-point-experiment .calendar-event-date strong {
+            color: #07182a;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        #final-point-experiment .calendar-event-date span {
+            margin-top: 8px;
+            color: #8a8579;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+        }
+
+        #final-point-experiment .calendar-event-main h3 {
+            margin: 0 0 8px;
+            color: #132940;
+            font-size: clamp(1.1rem, 2vw, 1.55rem);
+            font-weight: 750;
+        }
+
+        #final-point-experiment .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+            color: #617184;
+            font-size: 0.95rem;
+        }
+
+        #final-point-experiment .event-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #eef4d8;
+            color: #657f00;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        #final-point-experiment .event-tag--soon {
+            background: #fff0e9;
+            color: #c44724;
+        }
+
+        #final-point-experiment .calendar-event-capacity {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            color: #617184;
+        }
+
+        #final-point-experiment .calendar-event-capacity strong {
+            color: #07182a;
+            font-size: 1.45rem;
+            font-weight: 800;
+        }
+
+        #final-point-experiment .calendar-event-capacity span {
+            font-size: 0.9rem;
+        }
+
+        #final-point-experiment .active-season-card {
+            padding: clamp(24px, 4vw, 48px);
+            border: 1px solid #e2ddd2;
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(19, 41, 64, 0.06);
+        }
+
+        #final-point-experiment .active-season-topline {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        #final-point-experiment .season-tag {
+            color: #657f00;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        #final-point-experiment .live-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #eef4d8;
+            color: #5b790c;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        #final-point-experiment .live-tag::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8eaa00;
+            content: "";
+        }
+
+        #final-point-experiment .active-season-card h3 {
+            margin: 0;
+            color: #07182a;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            letter-spacing: -0.04em;
+        }
+
+        #final-point-experiment .active-season-card > p {
+            margin: 12px 0 26px;
+            color: #617184;
+            font-size: 1rem;
+        }
+
+        #final-point-experiment .season-route-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #final-point-experiment .season-route-links a {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 18px;
+            border: 1px solid #dfe5cf;
+            border-radius: 999px;
+            background: #f7f8f1;
+            color: #132940;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        #final-point-experiment .season-route-links a:hover {
+            border-color: #b7d92f;
+            background: #eef7cf;
+        }
+
+        #final-point-experiment .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        #final-point-experiment .history-card {
+            padding: clamp(24px, 3vw, 38px);
+            border: 1px solid #e2ddd2;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 10px 24px rgba(19, 41, 64, 0.05);
+        }
+
+        #final-point-experiment .history-card h3 {
+            margin: 0 0 8px;
+            color: #132940;
+            font-size: 1.45rem;
+        }
+
+        #final-point-experiment .history-card > p {
+            margin: 0 0 22px;
+            color: #8a8579;
+        }
+
+        #final-point-experiment .site-footer, .site-footer {
+            margin: 0;
+            padding: 24px;
+            background: #07182a;
+            color: #c3ccd5;
+            text-align: center;
+        }
+
+        #final-point-experiment .site-footer p, .site-footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 960px) {
+            #final-point-experiment .navbar-container {
+                grid-template-columns: 1fr auto;
+                gap: 6px 18px;
+            }
+
+            #final-point-experiment .nav-menu {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            #final-point-experiment .nav-cta {
+                grid-column: 2;
+                grid-row: 1;
+                min-height: 46px;
+                padding: 0 24px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            #final-point-experiment .main-navbar {
+                padding: 12px 16px;
+            }
+
+            #final-point-experiment .navbar-container {
+                grid-template-columns: 1fr auto;
+            }
+
+            #final-point-experiment .nav-menu {
+                justify-content: flex-start;
+                gap: 4px 18px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            #final-point-experiment .nav-link {
+                min-height: 36px;
+                font-size: 0.9rem;
+            }
+
+            #final-point-experiment .nav-cta {
+                min-height: 40px;
+                padding: 0 16px;
+                font-size: 0.85rem;
+            }
+
+            #final-point-experiment .hero-banner {
+                height: 320px;
+                min-height: 320px;
+                padding: 24px 16px 54px;
+            }
+
+            #final-point-experiment .hero-banner img {
+                max-width: min(320px, 84vw);
+                max-height: 190px;
+            }
+
+            #final-point-experiment .cards-container {
+                width: min(520px, calc(100% - 32px));
+                grid-template-columns: 1fr;
+                gap: 14px;
+                margin-top: -52px;
+            }
+
+            #final-point-experiment .card {
+                min-height: 220px;
+                padding: 24px;
+                border-radius: 20px;
+            }
+
+            #final-point-experiment .card p {
+                margin: 16px 0;
+            }
+
+            #final-point-experiment .home-shell {
+                width: calc(100% - 32px);
+            }
+
+            #final-point-experiment .home-section {
+                margin: 70px 0;
+                scroll-margin-top: 110px;
+            }
+
+            #final-point-experiment .home-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+
+            #final-point-experiment .calendar-note {
+                text-align: left;
+            }
+
+            #final-point-experiment .calendar-event {
+                grid-template-columns: 64px minmax(0, 1fr);
+                gap: 12px;
+                min-height: 0;
+                padding: 20px 14px;
+            }
+
+            #final-point-experiment .calendar-event-date strong {
+                font-size: 1.8rem;
+            }
+
+            #final-point-experiment .calendar-event-date span {
+                font-size: 0.72rem;
+            }
+
+            #final-point-experiment .calendar-event-main h3 {
+                font-size: 1rem;
+            }
+
+            #final-point-experiment .event-meta {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+                font-size: 0.83rem;
+            }
+
+            #final-point-experiment .calendar-event-capacity {
+                grid-column: 2;
+                align-items: flex-start;
+            }
+
+            #final-point-experiment .calendar-event-capacity strong {
+                font-size: 1.1rem;
+            }
+
+            #final-point-experiment .history-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #final-point-experiment .home-ticker-track,
+            #final-point-experiment .card,
+            #final-point-experiment .nav-cta {
+                animation: none;
+                transition: none;
+            }
+
+            #final-point-experiment .home-ticker-group[aria-hidden="true"] {
+                display: none;
+            }
+        }
+
+        /* Premium hero and interactive calendar */
+        #final-point-experiment .hero-banner {
+            position: relative;
+            justify-content: space-between;
+            gap: clamp(20px, 5vw, 80px);
+            padding: 48px max(6vw, calc((100vw - 1450px)/2)) 90px !important;
+            background:
+              radial-gradient(circle at 76% 45%, rgba(201,247,58,.17), transparent 28%),
+              linear-gradient(115deg, #061525 0%, #102d45 58%, #173c4d 100%) !important;
+        }
+        #final-point-experiment .hero-banner::after {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(7,24,42,.35), transparent 70%);
+            content: "";
+        }
+        #final-point-experiment .hero-copy { position: relative; z-index: 2; max-width: 720px; color: #fff; }
+        #final-point-experiment .hero-eyebrow {
+            margin: 0 0 18px; color: #c9f73a; font-size: .78rem;
+            font-weight: 800; letter-spacing: .22em;
+        }
+        #final-point-experiment .hero-copy h1 {
+            max-width: 720px; margin: 0; color: #fff;
+            font-size: clamp(2.5rem, 5.7vw, 5.5rem); line-height: .98;
+            font-weight: 850; letter-spacing: -.065em;
+        }
+        #final-point-experiment .hero-copy h1 em {
+            color: #c9f73a; font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+        }
+        #final-point-experiment .hero-copy > p:not(.hero-eyebrow) {
+            margin: 22px 0 28px; color: #d3dde6; font-size: clamp(1rem, 1.5vw, 1.2rem);
+        }
+        #final-point-experiment .hero-action {
+            display: inline-flex; min-height: 50px; align-items: center; gap: 18px;
+            padding: 0 22px; border-radius: 999px; background: #c9f73a;
+            color: #07182a; font-weight: 850; text-decoration: none;
+            box-shadow: 0 10px 24px rgba(201,247,58,.18);
+        }
+        #final-point-experiment .hero-action:hover { transform: translateY(-2px); }
+        #final-point-experiment .hero-banner img {
+            z-index: 1; max-width: min(320px, 28vw) !important;
+            max-height: 230px !important; filter: drop-shadow(0 18px 28px rgba(0,0,0,.22));
+        }
+        #final-point-experiment .calendar-tools {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+            margin: 0 0 16px;
+        }
+        #final-point-experiment .calendar-search-label {
+            color: #34485a; font-size: .88rem; font-weight: 750;
+        }
+        #final-point-experiment .calendar-search {
+            box-sizing: border-box; width: min(420px, 100%); min-height: 46px;
+            padding: 0 16px; border: 1px solid #d6dfd0; border-radius: 999px;
+            background: #fff; color: #132940; font: inherit;
+        }
+        #final-point-experiment .calendar-search:focus {
+            outline: 3px solid rgba(201,247,58,.35); border-color: #9cbe21;
+        }
+        #final-point-experiment .event-count { margin-left: auto; color: #788493; font-size: .85rem; }
+        #final-point-experiment .calendar-event[hidden] { display: none !important; }
+        #final-point-experiment .calendar-empty { margin: 0; padding: 28px; color: #617184; text-align: center; }
+        #final-point-experiment .site-footer, .site-footer {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 12px 28px; padding: 34px 20px;
+        }
+        #final-point-experiment .site-footer p, .site-footer p { font-weight: 700; }
+        #final-point-experiment .site-footer a, .site-footer a { color: #c9f73a; font-weight: 700; text-decoration: none; }
+        #final-point-experiment .site-footer small, .site-footer small { flex-basis: 100%; color: #9eacba; }
+        @media (max-width: 720px) {
+            #final-point-experiment .hero-banner {
+                height: auto !important; min-height: 0 !important; flex-direction: column-reverse;
+                align-items: flex-start; gap: 16px; padding: 38px 24px 76px !important;
+            }
+            #final-point-experiment .hero-banner img {
+                align-self: flex-end; max-width: 145px !important; max-height: 95px !important;
+            }
+            #final-point-experiment .hero-copy h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
+            #final-point-experiment .hero-copy > p:not(.hero-eyebrow) { margin: 14px 0 22px; }
+            #final-point-experiment .calendar-tools { align-items: stretch; flex-direction: column; }
+            #final-point-experiment .calendar-search { width: 100%; }
+            #final-point-experiment .event-count { margin-left: 0; }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="final-point-experiment">
+        <nav class="home-ticker" aria-label="Accesos rápidos y avisos">
+            <div class="home-ticker-track">
+                <div class="home-ticker-group">
+                    <a href="#calendario">Open de otoño · 04 DIC</a><span aria-hidden="true">●</span>
+                    <a class="is-highlight" href="contacto.html">4 plazas libres</a><span aria-hidden="true">●</span>
+                    <a href="ranking.html">Ranking actualizado cada lunes</a><span aria-hidden="true">●</span>
+                    <a href="#torneos-en-marcha">5ª Lliga Social Mixta · 2026–27</a><span aria-hidden="true">●</span>
+                </div>
+                <div class="home-ticker-group" aria-hidden="true">
+                    <a href="#calendario" tabindex="-1">Open de otoño · 04 DIC</a><span>●</span>
+                    <a class="is-highlight" href="contacto.html" tabindex="-1">4 plazas libres</a><span>●</span>
+                    <a href="ranking.html" tabindex="-1">Ranking actualizado cada lunes</a><span>●</span>
+                    <a href="#torneos-en-marcha" tabindex="-1">5ª Lliga Social Mixta · 2026–27</a><span>●</span>
+                </div>
+            </div>
+        </nav>
+
+        <nav class="main-navbar" aria-label="Navegaci&#243;n principal">
+            <div class="navbar-container">
+                <a href="#inicio" class="brand">FINAL<span>POINT</span></a>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link" aria-current="page">Inicio</a></li>
+                    <li><a href="#calendario" class="nav-link">Torneos</a></li>
+                    <li><a href="ranking.html" class="nav-link">Ranking</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galer&#237;a</a></li>
+                    <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+                <a class="nav-cta" href="contacto.html">Inscribirme</a>
+            </div>
+        </nav>
+
+        <section class="hero-banner" id="inicio" aria-label="Final Point">
+            <div class="hero-copy">
+                <p class="hero-eyebrow">CLUB TENNIS CERVELLÓ · COMPETICIÓN</p>
+                <h1>El tenis se vive <em>punto a punto.</em></h1>
+                <p>Tu espacio para competir, mejorar y compartir pista.</p>
+                <a class="hero-action" href="#calendario">Explorar competiciones <span aria-hidden="true">→</span></a>
+            </div>
+            <img src="./static/img/logo123.jpg" alt="Logotipo original de Final Point" class="logo-box">
+        </section>
+
+        <section class="cards-container" aria-label="Secciones principales">
+            <a href="#calendario" class="card-link">
+                <div class="card">
+                    <h3>Calendario de torneos</h3>
+                    <p>Consulta las próximas fechas y los detalles de cada competición.</p>
+                    <span class="ver-mas-btn">Ver calendario <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
+            <a href="#torneos-en-marcha" class="card-link">
+                <div class="card">
+                    <h3>Torneos en marcha</h3>
+                    <p>Sigue la 5ª Lliga Social Mixta y accede a sus jornadas.</p>
+                    <span class="ver-mas-btn">Ver torneos <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
+            <a href="#historial" class="card-link">
+                <div class="card">
+                    <h3>Historial de torneos</h3>
+                    <p>Consulta clasificaciones y resultados de temporadas anteriores.</p>
+                    <span class="ver-mas-btn">Ver historial <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
+        </section>
+
+        <main class="home-shell">
+            <div class="home-main">
+                <section class="home-section" id="calendario" aria-labelledby="calendar-title">
+                    <header class="home-section-heading">
+                        <div>
+                            <p class="section-kicker">PRÓXIMAS FECHAS</p>
+                            <h2 id="calendar-title">Agenda del <em>circuito</em></h2>
+                        </div>
+                        <p class="calendar-note">Inscripción cerrada 48 h antes de cada cuadro.</p>
+                    </header>
+
+                    <div class="calendar-tools">
+                        <label class="calendar-search-label" for="event-search">Encuentra una competición</label>
+                        <input id="event-search" class="calendar-search" type="search" placeholder="Buscar por torneo o modalidad…" autocomplete="off">
+                        <span id="event-count" class="event-count" aria-live="polite">3 competiciones</span>
+                    </div>
+                    <div class="calendar-events" id="calendar-events">
+                        <article class="calendar-event">
+                            <div class="calendar-event-date"><strong>04</strong><span>DIC</span></div>
+                            <div class="calendar-event-main">
+                                <h3>Open de otoño · cuadro principal</h3>
+                                <div class="event-meta">
+                                    <span class="event-tag event-tag--soon">Cierra pronto</span>
+                                    <span>Sede central · tierra batida · individual</span>
+                                </div>
+                            </div>
+                            <div class="calendar-event-capacity"><strong>28/32</strong><span>plazas</span></div>
+                        </article>
+                        <article class="calendar-event">
+                            <div class="calendar-event-date"><strong>11</strong><span>DIC</span></div>
+                            <div class="calendar-event-main">
+                                <h3>Copa de clubes · fase de grupos</h3>
+                                <div class="event-meta">
+                                    <span class="event-tag">Equipos</span>
+                                    <span>Club Norte · pista rápida</span>
+                                </div>
+                            </div>
+                            <div class="calendar-event-capacity"><strong>16/16</strong><span>equipos</span></div>
+                        </article>
+                        <article class="calendar-event">
+                            <div class="calendar-event-date"><strong>18</strong><span>DIC</span></div>
+                            <div class="calendar-event-main">
+                                <h3>Dobles mixtos · cierre de temporada</h3>
+                                <div class="event-meta">
+                                    <span class="event-tag">Dobles</span>
+                                    <span>Sede central · tierra batida</span>
+                                </div>
+                            </div>
+                            <div class="calendar-event-capacity"><strong>11/24</strong><span>parejas</span></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="home-section" id="torneos-en-marcha" aria-labelledby="active-title">
+                    <header class="home-section-heading">
+                        <div>
+                            <p class="section-kicker">EN PISTA</p>
+                            <h2 id="active-title">Torneos en marcha</h2>
+                        </div>
+                        <p class="calendar-note">Acceso directo a calendarios, clasificaciones y resultados.</p>
+                    </header>
+
+                    <article class="active-season-card">
+                        <div class="active-season-topline">
+                            <span class="season-tag">TEMPORADA ACTUAL</span>
+                            <span class="live-tag">EN MARCHA</span>
+                        </div>
+                        <h3>5ª Lliga Social Mixta · 2026–27</h3>
+                        <p>Consulta las jornadas, las clasificaciones y los cuadros de la temporada.</p>
+                        <div class="season-route-links">
+                            <a href="./ronda1.html">Ronda 1</a>
+                            <a href="./ronda2.html">Ronda 2</a>
+                            <a href="./ronda3.html">Ronda 3</a>
+                            <a href="./ronda4.html">Ronda 4</a>
+                            <a href="./infantil.html">Infantil</a>
+                            <a href="./playoffs.html">Playoffs</a>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="home-section" id="historial" aria-labelledby="history-title">
+                    <header class="home-section-heading">
+                        <div>
+                            <p class="section-kicker">TEMPORADAS ANTERIORES</p>
+                            <h2 id="history-title">Historial de torneos</h2>
+                        </div>
+                    </header>
+
+                    <div class="history-grid">
+                        <article class="history-card">
+                            <p class="season-tag">2025–26</p>
+                            <h3>4ª Lliga Social Mixta</h3>
+                            <p>Clasificaciones y cuadros de la temporada.</p>
+                            <div class="season-route-links">
+                                <a href="./temporada25_26/ronda1.html">Ronda 1</a>
+                                <a href="./temporada25_26/ronda2.html">Ronda 2</a>
+                                <a href="./temporada25_26/ronda3.html">Ronda 3</a>
+                                <a href="./temporada25_26/ronda4.html">Ronda 4</a>
+                                <a href="./temporada25_26/infantil.html">Infantil</a>
+                                <a href="./temporada25_26/playoffs.html">Playoffs</a>
+                            </div>
+                        </article>
+                        <article class="history-card">
+                            <p class="season-tag">2024–25</p>
+                            <h3>3ª Lliga Social Mixta</h3>
+                            <p>Resultados y cuadros de la temporada.</p>
+                            <div class="season-route-links">
+                                <a href="./temporada24_25/liga_social.html">Liga</a>
+                                <a href="./temporada24_25/playoffs.html">Playoffs</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p><strong>FINAL POINT</strong> · Club Tennis Cervelló</p>
+        <a href="#inicio">Volver arriba ↑</a>
+        <small>&copy; 2026 Final Point. Competició, comunitat i tennis.</small>
+    </footer>
+</body>
+</html>
