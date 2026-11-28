@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneos | Final Point</title>
+    <link rel="stylesheet" href="./static/header.css">
+    <link rel="stylesheet" href="static/finalpoint-theme.css">
+    <style>
+        .home-hero {
+            display: flex;
+            min-height: 170px;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--fp-navy);
+        }
+
+        .home-hero img {
+            display: block;
+            width: min(650px, 100%);
+            max-height: 150px;
+            object-fit: contain;
+        }
+
+        .home-main {
+            width: min(1000px, calc(100% - 32px));
+            margin: 32px auto 60px;
+        }
+
+        .home-intro {
+            margin-bottom: 24px;
+            color: var(--fp-muted);
+            text-align: center;
+        }
+
+        .season-section {
+            margin: 28px 0;
+            padding: clamp(18px, 3vw, 30px);
+            border: 1px solid rgba(15, 36, 57, 0.06);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: var(--fp-shadow);
+        }
+
+        .season-section h2 {
+            margin: 0 0 18px;
+            border-left: 5px solid var(--fp-lime);
+            padding-left: 12px;
+            color: var(--fp-ink);
+            font-size: clamp(1.25rem, 3vw, 1.65rem);
+        }
+
+        .season-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .season-links a {
+            display: flex;
+            min-height: 54px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 15px;
+            border: 1px solid var(--fp-line);
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--fp-ink);
+            font-weight: 700;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .season-links a::after {
+            color: var(--fp-lime);
+            content: "→";
+        }
+
+        .season-links a:hover {
+            transform: translateY(-2px);
+            border-color: var(--fp-lime);
+            background: #fbfce9;
+        }
+
+        .site-footer {
+            padding: 24px 16px;
+            background: var(--fp-navy);
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 520px) {
+            .home-hero {
+                min-height: 125px;
+            }
+
+            .season-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-navbar" aria-label="Navegaci&#243;n principal">
+        <div class="navbar-container">
+            <a href="index.html" class="brand">Final<span>Point</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="index.html#temporada-actual" class="nav-link">Torneos</a></li>
+                <li><a href="ranking.html" class="nav-link">Ranking</a></li>
+                <li><a href="galeria.html" class="nav-link">Galer&#237;a</a></li>
+                <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+
+    <header class="home-hero">
+        <img src="./static/img/logo123.jpg" alt="Final Point">
+    </header>
+
+    <main class="home-main">
+        <p class="home-intro">Calendarios, clasificaciones y resultados de las ligas sociales del Club Tennis Cervelló.</p>
+
+        <section class="season-section" id="temporada-actual" aria-labelledby="current-season-title">
+            <h2 id="current-season-title">5ª Lliga Social Mixta · 2026–27</h2>
+            <div class="season-links">
+                <a href="./ronda1.html">Ronda 1</a>
+                <a href="./ronda2.html">Ronda 2</a>
+                <a href="./ronda3.html">Ronda 3</a>
+                <a href="./ronda4.html">Ronda 4</a>
+                <a href="./infantil.html">Infantil</a>
+                <a href="./playoffs.html">Playoffs</a>
+            </div>
+        </section>
+
+        <section class="season-section" id="temporada-25-26" aria-labelledby="season-25-26-title">
+            <h2 id="season-25-26-title">4ª Lliga Social Mixta · 2025–26</h2>
+            <div class="season-links">
+                <a href="./temporada25_26/ronda1.html">Ronda 1</a>
+                <a href="./temporada25_26/ronda2.html">Ronda 2</a>
+                <a href="./temporada25_26/ronda3.html">Ronda 3</a>
+                <a href="./temporada25_26/ronda4.html">Ronda 4</a>
+                <a href="./temporada25_26/infantil.html">Infantil</a>
+                <a href="./temporada25_26/playoffs.html">Playoffs</a>
+            </div>
+        </section>
+
+        <section class="season-section" id="temporada-24-25" aria-labelledby="season-24-25-title">
+            <h2 id="season-24-25-title">3ª Lliga Social Mixta · 2024–25</h2>
+            <div class="season-links">
+                <a href="./temporada24_25/liga_social.html">Liga</a>
+                <a href="./temporada24_25/playoffs.html">Playoffs</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Final Point</p>
+    </footer>
+</body>
+</html>
