@@ -4,108 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Torneos | Final Point</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./static/header.css">
     <link rel="stylesheet" href="static/finalpoint-theme.css">
-    <style>
-        .home-hero {
-            display: flex;
-            min-height: 170px;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: var(--fp-navy);
-        }
-
-        .home-hero img {
-            display: block;
-            width: min(650px, 100%);
-            max-height: 150px;
-            object-fit: contain;
-        }
-
-        .home-main {
-            width: min(1000px, calc(100% - 32px));
-            margin: 32px auto 60px;
-        }
-
-        .home-intro {
-            margin-bottom: 24px;
-            color: var(--fp-muted);
-            text-align: center;
-        }
-
-        .season-section {
-            margin: 28px 0;
-            padding: clamp(18px, 3vw, 30px);
-            border: 1px solid rgba(15, 36, 57, 0.06);
-            border-radius: 14px;
-            background: #fff;
-            box-shadow: var(--fp-shadow);
-        }
-
-        .season-section h2 {
-            margin: 0 0 18px;
-            border-left: 5px solid var(--fp-lime);
-            padding-left: 12px;
-            color: var(--fp-ink);
-            font-size: clamp(1.25rem, 3vw, 1.65rem);
-        }
-
-        .season-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-        }
-
-        .season-links a {
-            display: flex;
-            min-height: 54px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 12px 15px;
-            border: 1px solid var(--fp-line);
-            border-radius: 8px;
-            background: #f8fafc;
-            color: var(--fp-ink);
-            font-weight: 700;
-            text-decoration: none;
-            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .season-links a::after {
-            color: var(--fp-lime);
-            content: "→";
-        }
-
-        .season-links a:hover {
-            transform: translateY(-2px);
-            border-color: var(--fp-lime);
-            background: #fbfce9;
-        }
-
-        .site-footer {
-            padding: 24px 16px;
-            background: var(--fp-navy);
-            color: #fff;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        .site-footer p {
-            margin: 0;
-        }
-
-        @media (max-width: 520px) {
-            .home-hero {
-                min-height: 125px;
-            }
-
-            .season-links {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 <body>
     <nav class="main-navbar" aria-label="Navegaci&#243;n principal">
@@ -121,16 +24,99 @@
         </div>
     </nav>
 
-    
+    <section class="home-stats" aria-label="Datos destacados del circuito">
+        <ul>
+            <li><strong>3</strong><span>Temporadas</span></li>
+            <li><strong>2026–27</strong><span>Temporada actual</span></li>
+            <li><strong>5ª</strong><span>Lliga Social Mixta</span></li>
+            <li><strong>Cervelló</strong><span>Club Tennis</span></li>
+        </ul>
+    </section>
 
-    <header class="home-hero">
-        <img src="./static/img/logo123.jpg" alt="Final Point">
-    </header>
+    <nav class="home-ticker" aria-label="Enlaces r&#225;pidos">
+        <div class="home-ticker-track">
+            <div class="home-ticker-group">
+                <a href="#temporada-actual">Temporada actual</a><span aria-hidden="true">●</span>
+                <a href="#temporada-25-26">Temporada 2025–26</a><span aria-hidden="true">●</span>
+                <a href="#temporada-24-25">Temporada 2024–25</a><span aria-hidden="true">●</span>
+                <a href="ranking.html">Ranking</a><span aria-hidden="true">●</span>
+                <a href="galeria.html">Galer&#237;a</a><span aria-hidden="true">●</span>
+                <a href="contacto.html">Contacto</a><span aria-hidden="true">●</span>
+            </div>
+            <div class="home-ticker-group" aria-hidden="true">
+                <a href="#temporada-actual" tabindex="-1">Temporada actual</a><span>●</span>
+                <a href="#temporada-25-26" tabindex="-1">Temporada 2025–26</a><span>●</span>
+                <a href="#temporada-24-25" tabindex="-1">Temporada 2024–25</a><span>●</span>
+                <a href="ranking.html" tabindex="-1">Ranking</a><span>●</span>
+                <a href="galeria.html" tabindex="-1">Galer&#237;a</a><span>●</span>
+                <a href="contacto.html" tabindex="-1">Contacto</a><span>●</span>
+            </div>
+        </div>
+    </nav>
 
-    <main class="home-main">
-        <p class="home-intro">Calendarios, clasificaciones y resultados de las ligas sociales del Club Tennis Cervelló.</p>
+    <main class="home-shell">
+        <header class="home-hero">
+            <div class="home-hero-copy">
+                <p class="home-kicker"><span aria-hidden="true"></span> TU CLUB, EN ORDEN</p>
+                <h1>Todo el circuito, <em>sin fricción</em></h1>
+                <p class="home-intro">Calendarios, clasificaciones y resultados de las ligas sociales del Club Tennis Cervelló.</p>
+                <div class="home-actions">
+                    <a class="button-primary" href="#temporada-actual">Explorar torneos <span aria-hidden="true">→</span></a>
+                    <a class="button-secondary" href="ranking.html">Ver ranking</a>
+                </div>
+            </div>
+            <div class="home-hero-visual" aria-hidden="true">
+                <div class="hero-court"></div>
+                <div class="hero-ball"></div>
+                <div class="home-brand-tile">
+                    <img src="./static/img/logo123.jpg" alt="">
+                </div>
+                <div class="home-season-chip"><span>EN PISTA</span><strong>2026—27</strong></div>
+            </div>
+        </header>
 
-        <section class="season-section" id="temporada-actual" aria-labelledby="current-season-title">
+        <section class="home-feature-grid" aria-label="Descubre Final Point">
+            <a class="home-feature-card home-feature-card--gallery" href="galeria.html">
+                <span class="feature-index">01</span>
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 4v17M17 4v17M3 9h18M3 16h18"/></svg>
+                </span>
+                <h2>Historial y galería</h2>
+                <p>Vuelve a los mejores momentos dentro y fuera de la pista.</p>
+                <span class="feature-link">Ver galería <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="home-feature-card home-feature-card--tournaments is-active" href="#temporada-actual">
+                <span class="feature-index">02</span>
+                <span class="feature-icon feature-icon--hot" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                </span>
+                <h2>Torneos</h2>
+                <p>Encuentra tu liga, consulta las jornadas y sigue cada partido.</p>
+                <span class="feature-link">Ver temporadas <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="home-feature-card home-feature-card--ranking" href="ranking.html">
+                <span class="feature-index">03</span>
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 19v-7M12 19V5M19 19v-11"/></svg>
+                </span>
+                <h2>Ranking</h2>
+                <p>La clasificación, los resultados y el progreso de cada jugador.</p>
+                <span class="feature-link">Explorar ranking <span aria-hidden="true">↗</span></span>
+            </a>
+        </section>
+
+        <div class="home-main">
+        <div class="season-heading">
+            <p class="section-kicker">EL JUEGO SIGUE</p>
+            <h2>Encuentra tu próxima jornada</h2>
+            <p>Accede directamente a las competiciones y resultados de cada temporada.</p>
+        </div>
+
+        <section class="season-section season-section--current" id="temporada-actual" aria-labelledby="current-season-title">
+            <div class="season-title-row">
+                <span class="season-tag">TEMPORADA ACTUAL</span>
+                <span class="season-ball" aria-hidden="true"></span>
+            </div>
             <h2 id="current-season-title">5ª Lliga Social Mixta · 2026–27</h2>
             <div class="season-links">
                 <a href="./ronda1.html">Ronda 1</a>
@@ -142,7 +128,7 @@
             </div>
         </section>
 
-        <section class="season-section" id="temporada-25-26" aria-labelledby="season-25-26-title">
+        <section class="season-section season-section--blue" id="temporada-25-26" aria-labelledby="season-25-26-title">
             <h2 id="season-25-26-title">4ª Lliga Social Mixta · 2025–26</h2>
             <div class="season-links">
                 <a href="./temporada25_26/ronda1.html">Ronda 1</a>
@@ -154,13 +140,14 @@
             </div>
         </section>
 
-        <section class="season-section" id="temporada-24-25" aria-labelledby="season-24-25-title">
+        <section class="season-section season-section--coral" id="temporada-24-25" aria-labelledby="season-24-25-title">
             <h2 id="season-24-25-title">3ª Lliga Social Mixta · 2024–25</h2>
             <div class="season-links">
                 <a href="./temporada24_25/liga_social.html">Liga</a>
                 <a href="./temporada24_25/playoffs.html">Playoffs</a>
             </div>
         </section>
+        </div>
     </main>
 
     <footer class="site-footer">
