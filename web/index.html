@@ -545,7 +545,7 @@
             color: #8a8579;
         }
 
-        #final-point-experiment .site-footer {
+        #final-point-experiment .site-footer, .site-footer {
             margin: 0;
             padding: 24px;
             background: #07182a;
@@ -553,7 +553,7 @@
             text-align: center;
         }
 
-        #final-point-experiment .site-footer p {
+        #final-point-experiment .site-footer p, .site-footer p {
             margin: 0;
         }
 
@@ -706,6 +706,89 @@
                 display: none;
             }
         }
+
+        /* Premium hero and interactive calendar */
+        #final-point-experiment .hero-banner {
+            position: relative;
+            justify-content: space-between;
+            gap: clamp(20px, 5vw, 80px);
+            padding: 48px max(6vw, calc((100vw - 1450px)/2)) 90px !important;
+            background:
+              radial-gradient(circle at 76% 45%, rgba(201,247,58,.17), transparent 28%),
+              linear-gradient(115deg, #061525 0%, #102d45 58%, #173c4d 100%) !important;
+        }
+        #final-point-experiment .hero-banner::after {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(7,24,42,.35), transparent 70%);
+            content: "";
+        }
+        #final-point-experiment .hero-copy { position: relative; z-index: 2; max-width: 720px; color: #fff; }
+        #final-point-experiment .hero-eyebrow {
+            margin: 0 0 18px; color: #c9f73a; font-size: .78rem;
+            font-weight: 800; letter-spacing: .22em;
+        }
+        #final-point-experiment .hero-copy h1 {
+            max-width: 720px; margin: 0; color: #fff;
+            font-size: clamp(2.5rem, 5.7vw, 5.5rem); line-height: .98;
+            font-weight: 850; letter-spacing: -.065em;
+        }
+        #final-point-experiment .hero-copy h1 em {
+            color: #c9f73a; font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+        }
+        #final-point-experiment .hero-copy > p:not(.hero-eyebrow) {
+            margin: 22px 0 28px; color: #d3dde6; font-size: clamp(1rem, 1.5vw, 1.2rem);
+        }
+        #final-point-experiment .hero-action {
+            display: inline-flex; min-height: 50px; align-items: center; gap: 18px;
+            padding: 0 22px; border-radius: 999px; background: #c9f73a;
+            color: #07182a; font-weight: 850; text-decoration: none;
+            box-shadow: 0 10px 24px rgba(201,247,58,.18);
+        }
+        #final-point-experiment .hero-action:hover { transform: translateY(-2px); }
+        #final-point-experiment .hero-banner img {
+            z-index: 1; max-width: min(320px, 28vw) !important;
+            max-height: 230px !important; filter: drop-shadow(0 18px 28px rgba(0,0,0,.22));
+        }
+        #final-point-experiment .calendar-tools {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+            margin: 0 0 16px;
+        }
+        #final-point-experiment .calendar-search-label {
+            color: #34485a; font-size: .88rem; font-weight: 750;
+        }
+        #final-point-experiment .calendar-search {
+            box-sizing: border-box; width: min(420px, 100%); min-height: 46px;
+            padding: 0 16px; border: 1px solid #d6dfd0; border-radius: 999px;
+            background: #fff; color: #132940; font: inherit;
+        }
+        #final-point-experiment .calendar-search:focus {
+            outline: 3px solid rgba(201,247,58,.35); border-color: #9cbe21;
+        }
+        #final-point-experiment .event-count { margin-left: auto; color: #788493; font-size: .85rem; }
+        #final-point-experiment .calendar-event[hidden] { display: none !important; }
+        #final-point-experiment .calendar-empty { margin: 0; padding: 28px; color: #617184; text-align: center; }
+        #final-point-experiment .site-footer, .site-footer {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 12px 28px; padding: 34px 20px;
+        }
+        #final-point-experiment .site-footer p, .site-footer p { font-weight: 700; }
+        #final-point-experiment .site-footer a, .site-footer a { color: #c9f73a; font-weight: 700; text-decoration: none; }
+        #final-point-experiment .site-footer small, .site-footer small { flex-basis: 100%; color: #9eacba; }
+        @media (max-width: 720px) {
+            #final-point-experiment .hero-banner {
+                height: auto !important; min-height: 0 !important; flex-direction: column-reverse;
+                align-items: flex-start; gap: 16px; padding: 38px 24px 76px !important;
+            }
+            #final-point-experiment .hero-banner img {
+                align-self: flex-end; max-width: 145px !important; max-height: 95px !important;
+            }
+            #final-point-experiment .hero-copy h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
+            #final-point-experiment .hero-copy > p:not(.hero-eyebrow) { margin: 14px 0 22px; }
+            #final-point-experiment .calendar-tools { align-items: stretch; flex-direction: column; }
+            #final-point-experiment .calendar-search { width: 100%; }
+            #final-point-experiment .event-count { margin-left: 0; }
+        }
+
     </style>
 </head>
 <body>
@@ -742,6 +825,12 @@
         </nav>
 
         <section class="hero-banner" id="inicio" aria-label="Final Point">
+            <div class="hero-copy">
+                <p class="hero-eyebrow">CLUB TENNIS CERVELLÓ · COMPETICIÓN</p>
+                <h1>El tenis se vive <em>punto a punto.</em></h1>
+                <p>Tu espacio para competir, mejorar y compartir pista.</p>
+                <a class="hero-action" href="#calendario">Explorar competiciones <span aria-hidden="true">→</span></a>
+            </div>
             <img src="./static/img/logo123.jpg" alt="Logotipo original de Final Point" class="logo-box">
         </section>
 
@@ -780,7 +869,12 @@
                         <p class="calendar-note">Inscripción cerrada 48 h antes de cada cuadro.</p>
                     </header>
 
-                    <div class="calendar-events">
+                    <div class="calendar-tools">
+                        <label class="calendar-search-label" for="event-search">Encuentra una competición</label>
+                        <input id="event-search" class="calendar-search" type="search" placeholder="Buscar por torneo o modalidad…" autocomplete="off">
+                        <span id="event-count" class="event-count" aria-live="polite">3 competiciones</span>
+                    </div>
+                    <div class="calendar-events" id="calendar-events">
                         <article class="calendar-event">
                             <div class="calendar-event-date"><strong>04</strong><span>DIC</span></div>
                             <div class="calendar-event-main">
@@ -882,7 +976,9 @@
     </div>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Final Point</p>
+        <p><strong>FINAL POINT</strong> · Club Tennis Cervelló</p>
+        <a href="#inicio">Volver arriba ↑</a>
+        <small>&copy; 2026 Final Point. Competició, comunitat i tennis.</small>
     </footer>
 </body>
 </html>

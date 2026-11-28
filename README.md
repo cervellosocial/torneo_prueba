@@ -46,3 +46,14 @@ Para que se pueda navegar hasta la pagina facilmente, tambien habra que añadirl
 
 
 
+
+
+## Actualización visual Final Point (noviembre 2026)
+
+- Se conserva la estructura original de datos JSON, temporadas, rondas, cuadros, resultados y scripts de generación.
+- Se actualiza la portada con una presentación deportiva premium, responsive y accesible.
+- Se incorpora búsqueda en el calendario existente (filtrado en cliente, sin alterar los datos).
+- Se refuerzan estilos compartidos de tablas, formularios, navegación y estados de foco.
+- No se cambian nombres, resultados ni fechas que ya estaban en los ficheros originales.
+
+Para publicar, sustituye el contenido del repositorio por este proyecto manteniendo la configuración de GitHub Pages.
